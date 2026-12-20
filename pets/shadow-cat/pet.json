@@ -1,0 +1,8 @@
+{
+  "id": "shadow-cat",
+  "displayName": "小黑猫 ShadowCat",
+  "description": "金色大眼的灵动黑猫",
+  "themeColor": "#FBBF24",
+  "spriteVersionNumber": 3,
+  "spritesheetPath": "spritesheet.png"
+}

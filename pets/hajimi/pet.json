@@ -1,0 +1,66 @@
+{
+  "id": "hajimi",
+  "displayName": "哈吉米",
+  "description": "蓝紫长发、猫耳和星饰的 Antigravity 小搭档（30 FPS 高清原画分层 Live2D 微动版）。",
+  "spriteVersionNumber": 3,
+  "themeColor": "#7C6BFF",
+  "idleImage": "idle.png",
+  "idleActions": [
+    {
+      "id": "happy_wink",
+      "displayName": "卖萌歪头笑眼",
+      "cue": "♥",
+      "durationSec": 5.2,
+      "motion": "happy_wink",
+      "theater": true
+    },
+    {
+      "id": "sing_sway",
+      "displayName": "哼歌节拍摇摆",
+      "cue": "♪",
+      "durationSec": 5.8,
+      "motion": "sing_sway",
+      "theater": true
+    },
+    {
+      "id": "star_magic",
+      "displayName": "星辰漂浮魔法",
+      "cue": "✨",
+      "durationSec": 6.2,
+      "motion": "star_magic",
+      "theater": true
+    },
+    {
+      "id": "drowsy_nod",
+      "displayName": "犯困点头惊醒",
+      "cue": "...",
+      "durationSec": 6.4,
+      "motion": "drowsy_nod",
+      "theater": true
+    },
+    {
+      "id": "curious_look",
+      "displayName": "好奇左右张望",
+      "cue": "?",
+      "durationSec": 5.0,
+      "motion": "curious_look",
+      "theater": true
+    },
+    {
+      "id": "joy_hop",
+      "displayName": "开心蹦跳撒星",
+      "cue": "★",
+      "durationSec": 4.6,
+      "motion": "joy_hop",
+      "theater": true
+    },
+    {
+      "id": "cozy_nap",
+      "displayName": "闭眼垂耳小憩",
+      "cue": "Zzz",
+      "durationSec": 7.0,
+      "motion": "cozy_nap",
+      "theater": true
+    }
+  ]
+}

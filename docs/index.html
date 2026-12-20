@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity Pet — Pixel Desktop Pet for Google Antigravity</title>
+<meta name="description" content="Antigravity Pet is a free, open-source pixel desktop pet for Google Antigravity on Windows and macOS. It shows what your agent is doing, live — no window switching, no runtime to install.">
+<link rel="canonical" href="https://wlaeg.github.io/antigravity-pet/">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Antigravity Pet — Pixel Desktop Pet for Google Antigravity">
+<meta property="og:description" content="A pixel desktop pet that shows what your Antigravity agent is doing, live. Free and open source for Windows and macOS.">
+<meta property="og:url" content="https://wlaeg.github.io/antigravity-pet/">
+<meta property="og:image" content="https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/assets/hero-showcase.gif">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Antigravity Pet",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": ["Windows 10", "Windows 11", "macOS 12+"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://github.com/Wlaeg/antigravity-pet/blob/main/LICENSE",
+  "softwareVersion": "4.7.2",
+  "author": { "@type": "Person", "name": "Wlaeg", "url": "https://github.com/Wlaeg" },
+  "codeRepository": "https://github.com/Wlaeg/antigravity-pet",
+  "description": "A free, open-source pixel desktop pet for Google Antigravity on Windows and macOS. It shows what your agent is doing, live."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is Antigravity Pet?", "acceptedAnswer": { "@type": "Answer", "text": "Antigravity Pet is a free, open-source pixel desktop pet for Google Antigravity on Windows and macOS. It sits on your desktop and shows what your agent is doing, live." } },
+    { "@type": "Question", "name": "How do I install Antigravity Pet?", "acceptedAnswer": { "@type": "Answer", "text": "Download the latest release and run the one-click launcher, or install with: agy plugin install https://github.com/Wlaeg/antigravity-pet" } },
+    { "@type": "Question", "name": "Does Antigravity Pet work on macOS?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. macOS 12+ on Apple Silicon and Intel, built with the native Swift overlay." } },
+    { "@type": "Question", "name": "Is Antigravity Pet free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, MIT licensed. No account, no subscription, no telemetry." } }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg-deep: #07080d;
+    --bg: #0b0d14;
+    --surface: #11141c;
+    --raised: #1a1e28;
+    --line: rgba(238, 240, 245, 0.08);
+    --line-strong: rgba(238, 240, 245, 0.14);
+    --text: #eef0f5;
+    --text-2: #a3a9b8;
+    --text-3: #7a8296;
+    --accent: #38bdf8;
+    --accent-ink: #071924;
+    --ok: #4cc38a;
+    --warn: #d9a441;
+    --err: #e5484d;
+    --bg-moon: #9d8df1;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent); text-decoration: none; transition: color 0.15s var(--ease); }
+  a:hover { color: #7dd3fc; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  code, kbd { font-family: var(--mono); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 13, 20, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 60px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+  .brand:hover { color: var(--text); }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: block;
+    border: 1px solid var(--line-strong);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .nav-links a { color: var(--text-2); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 8px;
+  }
+  .ver {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-3);
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    white-space: nowrap;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+  }
+  .nav-btn:hover {
+    color: var(--text);
+    background: #222735;
+    border-color: rgba(238, 240, 245, 0.24);
+  }
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+    .nav-right { margin-left: auto; }
+  }
+
+  /* Hero */
+  .hero { padding: 72px 0 0; }
+  .hero-top {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 40px;
+    align-items: end;
+  }
+  @media (max-width: 880px) {
+    .hero { padding-top: 48px; }
+    .hero-top { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-2);
+    margin-bottom: 16px;
+  }
+  .hero-meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  h1 {
+    font-size: 56px;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--text);
+    max-width: 640px;
+  }
+  h1 .hl { color: var(--accent); }
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--text-2);
+    max-width: 560px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-size: 14.5px;
+    font-weight: 500;
+    border: 1px solid var(--line-strong);
+    background: var(--raised);
+    color: var(--text);
+    transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.1s var(--ease);
+  }
+  .btn:hover {
+    color: var(--text);
+    background: #232836;
+    border-color: rgba(238, 240, 245, 0.24);
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn.primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .btn.primary:hover {
+    background: #ffffff;
+    color: var(--bg);
+    border-color: #ffffff;
+  }
+  .fineprint {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  /* Hero Side Panel */
+  .hero-side {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .cmd-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .cmd-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .cmd-box code {
+    font-size: 13px;
+    color: var(--text);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 10px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-2);
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.15s var(--ease), border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .copy-btn.copied { color: var(--ok); border-color: rgba(76, 195, 138, 0.35); }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .metric {
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .metric b {
+    display: block;
+    font-size: 24px;
+    line-height: 1.1;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .metric span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* Showcase Window */
+  .desktop {
+    margin-top: 40px;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+  .desktop-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .desktop-dots { display: flex; gap: 6px; }
+  .desktop-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    display: block;
+  }
+  .desktop-title {
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .desktop img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  /* Sections */
+  section { padding-top: 96px; }
+  @media (max-width: 720px) {
+    h1 { font-size: 36px; line-height: 1.08; }
+    section { padding-top: 64px; }
+  }
+  .sec-head { margin-bottom: 28px; }
+  .sec-label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .sec-lede {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-2);
+    max-width: 600px;
+  }
+
+  /* Surprise Mode Spotlight */
+  .spot {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  @media (max-width: 820px) {
+    .spot { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+  }
+  .spot-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 6px;
+    padding: 3px 9px;
+    margin-bottom: 14px;
+  }
+  .spot h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .spot p {
+    color: var(--text-2);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .spot-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .spot-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  .spot-list li svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--accent);
+  }
+  .spot-media {
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .spot-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  /* Bento Features Grid */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .fcard {
+    grid-column: span 4;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+  }
+  .fcard.wide { grid-column: span 6; }
+  .fcard:hover {
+    border-color: var(--line-strong);
+    background: #141822;
+  }
+  @media (max-width: 900px) {
+    .fcard, .fcard.wide { grid-column: span 6; }
+  }
+  @media (max-width: 640px) {
+    .fcard, .fcard.wide { grid-column: span 12; }
+  }
+  .fcard-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--raised);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+    margin-bottom: 14px;
+  }
+  .fcard-icon svg { width: 16px; height: 16px; }
+  .fcard h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .fcard p {
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--text-2);
+  }
+  .fcard code {
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--raised);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* States Strip */
+  .stategrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 880px) { .stategrid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .stategrid { grid-template-columns: repeat(2, 1fr); } }
+  .statecard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 14px 16px;
+    text-align: center;
+  }
+  .statecard img {
+    width: 136px;
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    display: block;
+    margin: 0 auto;
+  }
+  .state-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .sdot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .sdot.run { background: var(--accent); }
+  .sdot.wait { background: var(--warn); }
+  .sdot.ready { background: var(--ok); }
+  .sdot.err { background: var(--err); }
+  .sdot.moon { background: var(--bg-moon); }
+  .state-meta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .state-meta svg { width: 12px; height: 12px; }
+
+  /* Pets Grid */
+  .petgrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 760px) { .petgrid { grid-template-columns: repeat(2, 1fr); } }
+  .pet {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 14px 14px;
+    text-align: center;
+    transition: border-color 0.15s var(--ease);
+  }
+  .pet:hover { border-color: var(--line-strong); }
+  .petimg {
+    width: 100%;
+    aspect-ratio: 192 / 208;
+    background-size: 800% 1100%;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+  }
+  .pet-title {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .pet-id {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* Install */
+  .install-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .install-grid { grid-template-columns: 1fr; } }
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .steps li::before {
+    content: counter(step);
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-title { font-size: 15px; font-weight: 500; color: var(--text); }
+  .step-desc { margin-top: 6px; font-size: 13.5px; color: var(--text-2); line-height: 1.65; }
+  .step-desc code {
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  kbd {
+    display: inline-block;
+    font-size: 12px;
+    line-height: 16px;
+    padding: 2px 6px;
+    color: var(--text);
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+  }
+
+  .prompt-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .prompt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .prompt-head h3 { font-size: 16px; font-weight: 500; }
+  .prompt-sub { font-size: 13.5px; color: var(--text-2); margin-bottom: 14px; }
+  .prompt-body {
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  /* FAQ */
+  .faq { display: flex; flex-direction: column; gap: 10px; }
+  .faq details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg {
+    width: 16px;
+    height: 16px;
+    color: var(--text-3);
+    flex-shrink: 0;
+    transition: transform 0.18s var(--ease);
+  }
+  .faq details[open] summary svg { transform: rotate(45deg); color: var(--text); }
+  .faq p {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--text-2);
+  }
+  .faq code {
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg-deep);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 96px;
+    padding: 28px 0 48px;
+  }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .foot-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-3);
+  }
+  .foot-brand img {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: block;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13.5px;
+  }
+  .foot-links a { color: var(--text-2); }
+  .foot-links a:hover { color: var(--text); }
+  .promo-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .promo-card {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .promo-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .promo-card figcaption {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-2);
+    border-top: 1px solid var(--border);
+  }
+  .promo-single {
+    margin-top: 22px;
+  }
+  @media (max-width: 760px) {
+    .promo-strip { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="logo.svg" alt="Antigravity Pet logo" width="28" height="28">
+      <span>Antigravity Pet</span>
+    </a>
+    <div class="nav-links">
+      <a href="#new">Surprise Mode</a>
+      <a href="#features">Features</a>
+      <a href="#pets">Mascots</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <span class="ver">v4.7.2</span>
+      <a class="nav-btn" href="https://github.com/Wlaeg/antigravity-pet">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-meta">
+          <span class="hero-meta-dot" aria-hidden="true"></span>
+          <span>Windows &amp; macOS · Free and open source</span>
+        </div>
+        <h1>A pixel desktop pet for your <span class="hl">Antigravity agent</span></h1>
+        <p class="hero-sub">It lives on your desktop and mirrors your agent in real time — running tools, waiting for approval, finishing tasks, or resting in the background without switching windows.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Wlaeg/antigravity-pet/releases/latest">Download latest release</a>
+          <a class="btn" href="https://github.com/Wlaeg/antigravity-pet">View on GitHub</a>
+        </div>
+        <p class="fineprint">MIT licensed · No account · No telemetry</p>
+      </div>
+
+      <aside class="hero-side" aria-label="Quick install and specs">
+        <div>
+          <div class="cmd-label">
+            <span>Plugin CLI</span>
+            <span>One command</span>
+          </div>
+          <div class="cmd-box" style="margin-top:8px;">
+            <code>agy plugin install https://github.com/Wlaeg/antigravity-pet</code>
+            <button class="copy-btn" type="button" data-copy="agy plugin install https://github.com/Wlaeg/antigravity-pet">Copy</button>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>8</b><span>Built-in mascots</span></div>
+          <div class="metric"><b>11</b><span>UI languages</span></div>
+          <div class="metric"><b>150</b><span>Surprise accessories</span></div>
+          <div class="metric"><b>0</b><span>External runtimes</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="desktop">
+      <div class="desktop-bar">
+        <div class="desktop-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="desktop-title">antigravity-pet — desktop overlay</span>
+      </div>
+      <img src="https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/assets/hero-showcase.gif" alt="Antigravity Pet showing live agent status on the desktop" width="1080" height="608">
+    </div>
+  </header>
+
+  <section id="new">
+    <div class="sec-head">
+      <span class="sec-label">New in v4.7</span>
+      <h2>Surprise Mode &amp; layered accessories</h2>
+    </div>
+    <div class="spot">
+      <div>
+        <span class="spot-tag">200-task milestone</span>
+        <h3>Your pet earns gear, then surprises you</h3>
+        <p>Complete tasks to unlock four randomized starter accessories across dedicated slots. Reach 200 tasks and Surprise Mode triggers your local agent to generate 150 unique pixel accessories, swapping a fresh two-slot combo every few tasks.</p>
+        <ul class="spot-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>20 conflict-free base items across 4 layered slots: head, face, hand, back</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>150 locally generated pixel accessories with 90 distinct silhouettes</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>2-click GitHub Star verification unlocks every milestone immediately</span>
+          </li>
+        </ul>
+      </div>
+      <div class="spot-media">
+        <img src="https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/demo/v47-surprise.gif" alt="Antigravity Pet Surprise Mode equipping random pixel accessories" width="600" height="360">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <span class="sec-label">Features</span>
+      <h2>Built to keep up with your agent</h2>
+      <p class="sec-lede">Every tool call, approval prompt, and background task is mirrored directly above your mascot.</p>
+    </div>
+    <div class="bento">
+      <div class="fcard wide">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Live tool bubbles</h3>
+        <p>The speech bubble displays the active tool call in plain words — <code>Reading server.mjs</code> or <code>Running tests</code> — so you know what your agent is doing without leaving your editor.</p>
+      </div>
+      <div class="fcard wide">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>In-bubble approvals &amp; quick dispatch</h3>
+        <p>Double-click the pet to dispatch a new task, or approve and deny high-risk shell commands directly inside the pet bubble without hunting for hidden prompts.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </div>
+        <h3>Background moon state</h3>
+        <p>When foreground chat is idle while background commands, scheduled timers, workflows, or subagents are running, the pet rests under a quiet halo and auto-clears once they finish. Click the task stack to jump to any session.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>Idle habits &amp; typing rhythm</h3>
+        <p>Leave it alone and it wanders, looks around, and sleeps. Type fast enough and it bounces with your rhythm until a keystroke wakes it.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <h3>Community workshop</h3>
+        <p>Browse, star, and install community mascots inside Settings, or import your own custom pack from a single image.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Growth accessories</h3>
+        <p>Unlock pixel accessories at 20, 50, 100, and 150 tasks, then expand the pool with 150 locally generated items in Surprise Mode.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Edge peek &amp; fullscreen hide</h3>
+        <p>Dock the pet to any screen edge to peek with half its body, and hide automatically during fullscreen games or video playback.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><path d="M10 14L21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </div>
+        <h3>Click to jump back</h3>
+        <p>Click the pet or its bubble to focus the exact Antigravity conversation that needs attention, even when minimized.</p>
+      </div>
+    </div>
+    <div class="promo-strip">
+      <figure class="promo-card">
+        <img src="https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/demo/live-awareness.gif" alt="Live tool bubbles, inline approvals, and background moon monitoring" width="720" height="280" loading="lazy">
+        <figcaption>Live tool bubbles, inline approvals, and calm background monitoring (<code>🌙</code>).</figcaption>
+      </figure>
+      <figure class="promo-card">
+        <img src="https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/demo/playful-interactions.gif" alt="Typing rhythm sync, dizzy stars, edge peeking, and autonomous nap" width="720" height="280" loading="lazy">
+        <figcaption>Typing rhythm sync (zero keylogging), 5+ keys/s dizzy stars, edge peek, and nap.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="states">
+    <div class="sec-head">
+      <span class="sec-label">Always in sync</span>
+      <h2>Five clear states at a glance</h2>
+    </div>
+    <div class="stategrid">
+      <div class="statecard">
+        <img src="images/states/running.gif" alt="Pet working — typing away" width="384" height="416" loading="lazy">
+        <div class="state-name"><span class="sdot run" aria-hidden="true"></span>Running</div>
+        <div class="state-meta">working...</div>
+      </div>
+      <div class="statecard">
+        <img src="images/states/needs-input.gif" alt="Pet waiting for your input" width="384" height="416" loading="lazy">
+        <div class="state-name"><span class="sdot wait" aria-hidden="true"></span>Needs input</div>
+        <div class="state-meta">waiting on you</div>
+      </div>
+      <div class="statecard">
+        <img src="images/states/ready.gif" alt="Pet celebrating a finished task" width="384" height="416" loading="lazy">
+        <div class="state-name"><span class="sdot ready" aria-hidden="true"></span>Ready</div>
+        <div class="state-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>done</span>
+        </div>
+      </div>
+      <div class="statecard">
+        <img src="images/states/blocked.gif" alt="Pet dizzy — something failed" width="384" height="416" loading="lazy">
+        <div class="state-name"><span class="sdot err" aria-hidden="true"></span>Blocked</div>
+        <div class="state-meta">task failed</div>
+      </div>
+      <div class="statecard">
+        <img src="images/states/background.gif" alt="Pet resting in background moon state" width="384" height="416" loading="lazy">
+        <div class="state-name"><span class="sdot moon" aria-hidden="true"></span>Background</div>
+        <div class="state-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>resting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pets">
+    <div class="sec-head">
+      <span class="sec-label">The crew</span>
+      <h2>Eight built-in mascots</h2>
+      <p class="sec-lede">Including Android's Bugdroid and Flutter's Dash. Switch anytime in Settings, or import your own.</p>
+    </div>
+    <div class="petgrid">
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/cyber-fox/spritesheet.png)"></div><span class="pet-title">CyberFox</span><span class="pet-id">cyber-fox</span></div>
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/astro-bot/spritesheet.png)"></div><span class="pet-title">AstroBot</span><span class="pet-id">astro-bot</span></div>
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/shadow-cat/spritesheet.png)"></div><span class="pet-title">ShadowCat</span><span class="pet-id">shadow-cat</span></div>
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/byte-ghost/spritesheet.png)"></div><span class="pet-title">ByteGhost</span><span class="pet-id">byte-ghost</span></div>
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/shiba-dog/spritesheet.png)"></div><span class="pet-title">ShibaDog</span><span class="pet-id">shiba-dog</span></div>
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/pixel-dragon/spritesheet.png)"></div><span class="pet-title">PixelDragon</span><span class="pet-id">pixel-dragon</span></div>
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/android-bugdroid/spritesheet.png)"></div><span class="pet-title">Android Bugdroid</span><span class="pet-id">android-bugdroid</span></div>
+      <div class="pet"><div class="petimg" style="background-image:url(https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/pets/flutter-dash/spritesheet.png)"></div><span class="pet-title">Flutter Dash</span><span class="pet-id">flutter-dash</span></div>
+    </div>
+    <figure class="promo-card promo-single">
+      <img src="https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/demo/mascots-and-settings.gif" alt="8 built-in pixel mascots and standalone native Settings panel with 11 locales" width="720" height="280" loading="lazy">
+      <figcaption>Switch anytime across 8 built-in mascots in the standalone Settings panel — full 11-locale localization included.</figcaption>
+    </figure>
+  </section>
+
+  <section id="install">
+    <div class="sec-head">
+      <span class="sec-label">Install</span>
+      <h2>Up and running in a minute</h2>
+    </div>
+    <div class="install-grid">
+      <ol class="steps">
+        <li>
+          <div>
+            <div class="step-title">Extract the latest release into your plugins directory</div>
+            <div class="step-desc">
+              Windows: <code>%USERPROFILE%\.gemini\config\plugins\antigravity-pet</code><br>
+              macOS: <code>~/.gemini/config/plugins/antigravity-pet</code>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="step-title">Run the native launcher script</div>
+            <div class="step-desc">
+              Windows: <code>.\build.ps1 -Launch</code><br>
+              macOS: <code>chmod +x build.sh &amp;&amp; ./build.sh --launch</code>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="step-title">Toggle visibility anytime with a shortcut</div>
+            <div class="step-desc">
+              Press <kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> on Windows, or <kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> on macOS.
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <h3>Ask your agent to install it</h3>
+          <button class="copy-btn" type="button" data-copy-target="agent-prompt">Copy</button>
+        </div>
+        <p class="prompt-sub">Paste this prompt into Antigravity to install, build, and launch the pet automatically.</p>
+        <div class="prompt-body" id="agent-prompt">Install Antigravity Pet for me: run agy plugin install https://github.com/Wlaeg/antigravity-pet, confirm the plugin folder exists, build and launch it once, and tell me the toggle shortcut. Windows: %USERPROFILE%\.gemini\config\plugins\antigravity-pet, .\build.ps1 -Launch, Win + Alt + P. macOS: ~/.gemini/config/plugins/antigravity-pet, chmod +x build.sh &amp;&amp; ./build.sh --launch, Option + Command + P. If the install fails, download the latest release or clone the repo and build from source instead.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <span class="sec-label">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>
+          <span>What is Antigravity Pet</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <p>A free, open-source pixel desktop pet for Google Antigravity on Windows and macOS. It sits on your desktop and shows what your agent is doing, live.</p>
+      </details>
+      <details>
+        <summary>
+          <span>How do I install it</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <p>Download the latest release and run the one-click launcher, or install with <code>agy plugin install https://github.com/Wlaeg/antigravity-pet</code>.</p>
+      </details>
+      <details>
+        <summary>
+          <span>Does it work on macOS</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <p>Yes — macOS 12+ on Apple Silicon and Intel, built with the native Swift overlay.</p>
+      </details>
+      <details>
+        <summary>
+          <span>Is it free</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <p>Yes, MIT licensed. No account, no subscription, no telemetry.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <img src="logo.svg" alt="Antigravity Pet logo" width="20" height="20">
+      <span>Antigravity Pet · Unofficial community project · MIT License</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/Wlaeg/antigravity-pet">GitHub</a>
+      <a href="https://github.com/Wlaeg/antigravity-pet/releases">Releases</a>
+      <a href="https://github.com/Wlaeg/antigravity-pet/issues">Issues</a>
+      <a href="https://github.com/Wlaeg/antigravity-pet/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="llms.txt">llms.txt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var text = targetId ? (document.getElementById(targetId)?.innerText || '') : (btn.getAttribute('data-copy') || '');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1600);
+      }).catch(function () {});
+    });
+  });
+</script>
+</body>
+</html>
