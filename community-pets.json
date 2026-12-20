@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "pets": [
+    {
+      "id": "cyber-panda",
+      "displayName": "CyberPanda",
+      "displayNameZh": "赛博小熊猫",
+      "description": "Pixel red panda wearing a glowing neon visor",
+      "descriptionZh": "佩戴霓虹护目镜的赛博像素小熊猫",
+      "author": "Wlaeg",
+      "themeColor": "#F97316",
+      "version": "1.0.1",
+      "tags": [
+        "pixel",
+        "cyber",
+        "panda",
+        "animal",
+        "working-anim"
+      ],
+      "hasWorkingAnim": true,
+      "updatedAt": "2026-11-26",
+      "localZip": "community/packs/cyber-panda.zip",
+      "zipUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/packs/cyber-panda.zip",
+      "localPreview": "community/previews/cyber-panda.png",
+      "previewUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/previews/cyber-panda.png",
+      "githubUrl": "https://github.com/Wlaeg/antigravity-pet/issues/5"
+    },
+    {
+      "id": "pixel-octopus",
+      "displayName": "OctoDev",
+      "displayNameZh": "像素章鱼",
+      "description": "Multi-tentacle concurrent coding pixel companion",
+      "descriptionZh": "多触手并发写代码的紫色像素小章鱼",
+      "author": "Wlaeg",
+      "themeColor": "#A855F7",
+      "version": "1.0.1",
+      "tags": [
+        "pixel",
+        "octopus",
+        "dev",
+        "purple",
+        "working-anim"
+      ],
+      "hasWorkingAnim": true,
+      "updatedAt": "2026-11-26",
+      "localZip": "community/packs/pixel-octopus.zip",
+      "zipUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/packs/pixel-octopus.zip",
+      "localPreview": "community/previews/pixel-octopus.png",
+      "previewUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/previews/pixel-octopus.png",
+      "githubUrl": "https://github.com/Wlaeg/antigravity-pet/issues/6"
+    },
+    {
+      "id": "coffee-slime",
+      "displayName": "MochaSlime",
+      "displayNameZh": "咖啡史莱姆",
+      "description": "Mint pixel slime powered by iced Americano",
+      "descriptionZh": "靠冰美式续命的薄荷绿像素史莱姆",
+      "author": "Wlaeg",
+      "themeColor": "#10B981",
+      "version": "1.0.1",
+      "tags": [
+        "pixel",
+        "slime",
+        "coffee",
+        "mint",
+        "working-anim"
+      ],
+      "hasWorkingAnim": true,
+      "updatedAt": "2026-11-26",
+      "localZip": "community/packs/coffee-slime.zip",
+      "zipUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/packs/coffee-slime.zip",
+      "localPreview": "community/previews/coffee-slime.png",
+      "previewUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/previews/coffee-slime.png",
+      "githubUrl": "https://github.com/Wlaeg/antigravity-pet/issues/7"
+    },
+    {
+      "id": "star-hamster",
+      "displayName": "StarHamster",
+      "description": "Golden pixel hamster wearing a bright star hairpin",
+      "author": "Wlaeg",
+      "themeColor": "#F59E0B",
+      "version": "1.0.0",
+      "tags": [
+        "pixel",
+        "hamster",
+        "cute",
+        "single-image"
+      ],
+      "hasWorkingAnim": false,
+      "updatedAt": "2026-11-26",
+      "localZip": "community/packs/star-hamster.zip",
+      "zipUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/packs/star-hamster.zip",
+      "localPreview": "community/previews/star-hamster.png",
+      "previewUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/previews/star-hamster.png",
+      "githubUrl": "https://github.com/Wlaeg/antigravity-pet/issues/8"
+    },
+    {
+      "id": "gemini-chan",
+      "displayName": "Gemini",
+      "description": "16-bit pixel-art Gemini companion with full multi-frame animations",
+      "author": "Wlaeg",
+      "themeColor": "#818CF8",
+      "version": "1.0.0",
+      "tags": [
+        "pixel",
+        "anime",
+        "gemini",
+        "working-anim",
+        "catgirl"
+      ],
+      "hasWorkingAnim": true,
+      "updatedAt": "2026-11-26",
+      "localZip": "community/packs/gemini-chan.zip",
+      "zipUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/packs/gemini-chan.zip",
+      "localPreview": "community/previews/gemini-chan.png",
+      "previewUrl": "https://raw.githubusercontent.com/Wlaeg/antigravity-pet/main/community/previews/gemini-chan.png",
+      "githubUrl": "https://github.com/Wlaeg/antigravity-pet/issues/10"
+    }
+  ]
+}

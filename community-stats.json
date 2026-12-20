@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30T22:30:26.594Z",
+  "pets": {
+    "cyber-panda": {
+      "stars": 1,
+      "downloads": 2
+    },
+    "pixel-octopus": {
+      "stars": 0,
+      "downloads": 2
+    },
+    "coffee-slime": {
+      "stars": 0,
+      "downloads": 0
+    },
+    "star-hamster": {
+      "stars": 0,
+      "downloads": 3
+    },
+    "gemini-chan": {
+      "stars": 0,
+      "downloads": 11
+    }
+  }
+}
